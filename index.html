@@ -112,7 +112,7 @@
         <div class="max-w-4xl text-center mx-auto">
           <!-- Logo text with animated gradient - replacing image -->
           <h1 class="mb-12 text-5xl md:text-6xl"
-            style=" font-weight: 600; letter-spacing: -0.06em; font-size: clamp(4rem, 12vw, 8rem); background: linear-gradient(92.52deg, var(--coral) 29.95%, var(--laranja) 48.66%, var(--roxo) 86.58%); background-size: 200% 200%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: moveGradient 4s infinite linear; line-height: 1.1;">
+            style=" font-weight: 600; letter-spacing: -0.06em; font-size: clamp(5rem, 15vw, 10rem); background: linear-gradient(92.52deg, var(--coral) 29.95%, var(--laranja) 48.66%, var(--roxo) 86.58%); background-size: 200% 200%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: moveGradient 4s infinite linear; line-height: 1.1;">
             aisa
           </h1>
 
@@ -194,156 +194,137 @@
         </div>
       </section>
 
-      <!-- Social Proof -->
+      <!-- Social Proof with Animated Gradients -->
       <section class="px-6 pb-12">
-        <div class="max-w-6xl mx-auto">
-          <div class="grid gap-6 bg-white/80 border-gray-200 border rounded-2xl p-8 backdrop-blur-sm shadow-sm">
-            <div class="text-center">
-              <h2 class="md:text-3xl text-2xl font-semibold tracking-tight mb-2">
-                <span class="font-semibold tracking-tight" style="color:var(--coral)">Mais de 10 anos</span> de expertise em
-                vendas, agora com IA
-              </h2>
-              <p class="font-medium text-gray-700">
-                A Escale ajudou milhares de vendas em Telco, Energia, Seguros e Finance — agora com aisa, tudo em escala
-                e com governança.
-              </p>
-            </div>
+        <div class="max-w-7xl mx-auto">
+          <div class="text-center mb-12">
+            <h2 class="md:text-3xl text-2xl font-semibold tracking-tight mb-2">
+              <span class="font-semibold tracking-tight" style="color:var(--coral)">Mais de 10 anos</span> de expertise
+              em
+              vendas, agora com IA
+            </h2>
+            <p class="font-medium text-gray-700">
+              A Escale ajudou milhares de vendas em Telco, Energia, Seguros e Finance — agora com aisa, tudo em escala
+              e com governança.
+            </p>
+          </div>
 
-            <!-- Slider-like horizontal showcase -->
-            <div class="relative">
-              <!-- Horizontal scroll track -->
-              <div class="overflow-x-auto no-scrollbar scroll-smooth -mx-2 py-6 px-2"
-                style="scrollbar-width: none; -ms-overflow-style: none;">
-                <div class="flex items-stretch gap-4 px-2 pb-2" style="width: max-content;">
-                  <!-- Card 1 -->
-                  <div
-                    class="min-w-[280px] w-[280px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-white backdrop-blur-md hover:shadow-xl transition-all duration-300 social-proof-card">
-                    <div class="h-[140px] bg-center bg-cover relative"
-                      style="background-image: url('https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67aa60414cb570daf413cb8a_bv.svg');">
+          <!-- Gradient Cards Container -->
+          <div class="relative">
+            <!-- Horizontal scroll track -->
+            <div class="overflow-x-auto no-scrollbar scroll-smooth -mx-2 py-6 px-2" id="social-proof-container"
+              style="scrollbar-width: none; -ms-overflow-style: none;">
+              <div class="flex items-stretch gap-4 px-2 pb-2 justify-center lg:justify-start"
+                style="width: max-content;">
+
+                <!-- Card 1 - BV Results -->
+                <div class="gradient-card-wrapper">
+                  <div class="gradient-background gradient-bg-1"></div>
+                  <div class="gradient-background-blur gradient-bg-1-blur"></div>
+                  <div class="gradient-card-content">
+                    <div class="gradient-card-image">
+                      <img
+                        src="https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67aa60414cb570daf413cb8a_bv.svg"
+                        alt="BV Logo" class="w-full h-full object-contain opacity-70" />
                     </div>
-                    <div class="p-4 bg-white">
-                      <div class="flex items-start justify-between">
-                        <div>
-                          <div class="text-2xl tracking-tight font-semibold text-gray-900">+40%</div>
-                          <div class="text-sm mt-1 text-gray-700">de conversão</div>
-                          <div class="text-gray-500 text-xs mt-1 font-light">(vs. modelo tradicional)</div>
-                        </div>
-                        <div class="ml-3 self-end">
-                          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-100">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-600" viewBox="0 0 24 24"
-                              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                              stroke-linejoin="round">
-                              <path d="M7 17L17 7"></path>
-                              <path d="M7 7h10v10"></path>
-                            </svg>
-                          </span>
-                        </div>
+                    <div class="gradient-card-info">
+                      <div class="gradient-metric">
+                        <div class="gradient-number">+40%</div>
+                        <div class="gradient-label">de conversão</div>
+                        <div class="gradient-sublabel">(vs. modelo tradicional)</div>
                       </div>
-                    </div>
-                  </div>
-
-                  <!-- Card 2 -->
-                  <div
-                    class="min-w-[280px] w-[280px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-white backdrop-blur-md hover:shadow-xl transition-all duration-300 social-proof-card">
-                    <div class="h-[140px] bg-center bg-cover"
-                      style="background-image: url('https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67aa9187e1961d612243b85a_claro.svg');">
-                    </div>
-                    <div class="p-4 bg-white">
-                      <div class="flex items-start justify-between">
-                        <div>
-                          <div class="text-2xl tracking-tight font-semibold text-gray-900">58%</div>
-                          <div class="text-sm mt-1 text-gray-700">de redução</div>
-                          <div class="text-gray-500 text-xs mt-1 font-light">custo operacional</div>
-                        </div>
-                        <div class="ml-3 self-end">
-                          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-100">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-600" viewBox="0 0 24 24"
-                              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                              stroke-linejoin="round">
-                              <path d="M7 17L17 7"></path>
-                              <path d="M7 7h10v10"></path>
-                            </svg>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Card 3 -->
-                  <div
-                    class="min-w-[280px] w-[280px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-white backdrop-blur-md hover:shadow-xl transition-all duration-300 social-proof-card">
-                    <div class="h-[140px] bg-center bg-cover"
-                      style="background-image: url('https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67aa919bf2ae86f6435eb480_itau.svg');">
-                    </div>
-                    <div class="p-4 bg-white">
-                      <div class="flex items-start justify-between">
-                        <div>
-                          <div class="text-2xl tracking-tight font-semibold text-gray-900">R$ 2,1bi</div>
-                          <div class="text-sm mt-1 text-gray-700">em GMV</div>
-                          <div class="text-gray-500 text-xs mt-1 font-light">gerado com IA</div>
-                        </div>
-                        <div class="ml-3 self-end">
-                          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-100">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-600" viewBox="0 0 24 24"
-                              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                              stroke-linejoin="round">
-                              <path d="M7 17L17 7"></path>
-                              <path d="M7 7h10v10"></path>
-                            </svg>
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Card 4 -->
-                  <div
-                    class="min-w-[280px] w-[280px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-white backdrop-blur-md hover:shadow-xl transition-all duration-300 social-proof-card">
-                    <div class="h-[140px] bg-center bg-cover"
-                      style="background-image: url('https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67b7cee49f006c9f23ac895f_oi.png');">
-                    </div>
-                    <div class="p-4 bg-white">
-                      <div class="flex items-start justify-between">
-                        <div>
-                          <div class="text-2xl tracking-tight font-semibold text-gray-900">+64%</div>
-                          <div class="text-sm mt-1 text-gray-700">aumento SQLs</div>
-                          <div class="text-gray-500 text-xs mt-1 font-light">com campanhas</div>
-                        </div>
-                        <div class="ml-3 self-end">
-                          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-100">
-                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-600" viewBox="0 0 24 24"
-                              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                              stroke-linejoin="round">
-                              <path d="M7 17L17 7"></path>
-                              <path d="M7 7h10v10"></path>
-                            </svg>
-                          </span>
-                        </div>
+                      <div class="gradient-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <path d="M7 17L17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
-              <!-- Decorative controls -->
-              <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-3">
-                <!-- Prev -->
-                <button aria-label="Anterior"
-                  class="p-3 rounded-full border border-gray-300 bg-white hover:bg-gray-50 hover:scale-105 transition-all shadow-md">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-600" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m15 18-6-6 6-6"></path>
-                  </svg>
-                </button>
+                <!-- Card 2 - Claro Results -->
+                <div class="gradient-card-wrapper">
+                  <div class="gradient-background gradient-bg-2"></div>
+                  <div class="gradient-background-blur gradient-bg-2-blur"></div>
+                  <div class="gradient-card-content">
+                    <div class="gradient-card-image">
+                      <img
+                        src="https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67aa9187e1961d612243b85a_claro.svg"
+                        alt="Claro Logo" class="w-full h-full object-contain opacity-70" />
+                    </div>
+                    <div class="gradient-card-info">
+                      <div class="gradient-metric">
+                        <div class="gradient-number">58%</div>
+                        <div class="gradient-label">de redução</div>
+                        <div class="gradient-sublabel">custo operacional</div>
+                      </div>
+                      <div class="gradient-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <path d="M7 17L17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-                <!-- Next -->
-                <button aria-label="Próximo"
-                  class="p-3 rounded-full border border-gray-300 bg-white hover:bg-gray-50 hover:scale-105 transition-all shadow-md">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-600" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m9 18 6-6-6-6"></path>
-                  </svg>
-                </button>
+                <!-- Card 3 - Itaú Results -->
+                <div class="gradient-card-wrapper">
+                  <div class="gradient-background gradient-bg-3"></div>
+                  <div class="gradient-background-blur gradient-bg-3-blur"></div>
+                  <div class="gradient-card-content">
+                    <div class="gradient-card-image">
+                      <img
+                        src="https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67aa919bf2ae86f6435eb480_itau.svg"
+                        alt="Itaú Logo" class="w-full h-full object-contain opacity-70" />
+                    </div>
+                    <div class="gradient-card-info">
+                      <div class="gradient-metric">
+                        <div class="gradient-number">R$ 2,1bi</div>
+                        <div class="gradient-label">em GMV</div>
+                        <div class="gradient-sublabel">gerado com IA</div>
+                      </div>
+                      <div class="gradient-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <path d="M7 17L17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card 4 - Oi Results -->
+                <div class="gradient-card-wrapper">
+                  <div class="gradient-background gradient-bg-4"></div>
+                  <div class="gradient-background-blur gradient-bg-4-blur"></div>
+                  <div class="gradient-card-content">
+                    <div class="gradient-card-image">
+                      <img
+                        src="https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67b7cee49f006c9f23ac895f_oi.png"
+                        alt="Oi Logo" class="w-full h-full object-contain opacity-70" />
+                    </div>
+                    <div class="gradient-card-info">
+                      <div class="gradient-metric">
+                        <div class="gradient-number">+64%</div>
+                        <div class="gradient-label">aumento SQLs</div>
+                        <div class="gradient-sublabel">com campanhas</div>
+                      </div>
+                      <div class="gradient-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2">
+                          <path d="M7 17L17 7"></path>
+                          <path d="M7 7h10v10"></path>
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
               </div>
             </div>
           </div>

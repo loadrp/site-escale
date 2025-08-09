@@ -184,6 +184,8 @@ class ScrollExpandVideo {
 
   handleResize() {
     this.isMobile = window.innerWidth < 768;
+    // Update display when screen size changes
+    this.updateDisplay();
   }
 
   updateProgress(delta) {
@@ -246,10 +248,16 @@ class ScrollExpandVideo {
 
     // Show/hide expanded content
     if (this.elements.details) {
-      if (this.showContent) {
+      // On mobile, always show the details section
+      if (this.isMobile) {
         this.elements.details.classList.add('show');
       } else {
-        this.elements.details.classList.remove('show');
+        // On desktop, use normal logic
+        if (this.showContent) {
+          this.elements.details.classList.add('show');
+        } else {
+          this.elements.details.classList.remove('show');
+        }
       }
     }
   }
@@ -530,17 +538,73 @@ class MobileMenu {
     this.menuBtn.addEventListener('click', () => {
       this.toggle();
     });
+
+    // Close menu when clicking on navigation links
+    document.addEventListener('click', (e) => {
+      if (this.isOpen && e.target.tagName === 'A' && this.nav.contains(e.target)) {
+        this.toggle();
+      }
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (this.isOpen && !this.nav.contains(e.target) && !this.menuBtn.contains(e.target)) {
+        this.toggle();
+      }
+    });
   }
 
   toggle() {
     this.isOpen = !this.isOpen;
+    const hamburgerIcon = this.menuBtn.querySelector('svg');
 
     if (this.isOpen) {
-      this.nav.classList.remove('hidden');
-      this.nav.classList.add('absolute', 'top-16', 'left-0', 'right-0', 'bg-slate-900/95', 'backdrop-blur-sm', 'p-6', 'border-b', 'border-slate-800');
+      this.nav.classList.remove('hidden', 'md:flex');
+      this.nav.classList.add('flex', 'flex-col', 'absolute', 'top-16', 'left-0', 'right-0', 'bg-white/95', 'backdrop-blur-sm', 'p-6', 'border-b', 'border-gray-200', 'shadow-lg', 'z-50');
+
+      // Change hamburger to X
+      hamburgerIcon.innerHTML = '<path d="M18 6L6 18M6 6l12 12"></path>';
+
+      // Update navigation links for mobile layout
+      const navLinks = this.nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.classList.add('block', 'py-3', 'text-gray-700', 'hover:text-[var(--coral)]', 'border-b', 'border-gray-100', 'last:border-b-0', 'transition-colors', 'font-medium');
+        link.classList.remove('gap-10');
+      });
+
+      // Add mobile CTA button if it doesn't exist
+      if (!this.nav.querySelector('.mobile-cta')) {
+        const mobileCtaContainer = document.createElement('div');
+        mobileCtaContainer.className = 'mobile-cta mt-4 pt-4 border-t border-gray-200';
+
+        const mobileCtaBtn = document.createElement('button');
+        mobileCtaBtn.className = 'w-full px-6 py-3 rounded-lg text-sm text-white font-medium transition-all hover:scale-105';
+        mobileCtaBtn.style.background = 'linear-gradient(90deg, var(--coral), var(--laranja))';
+        mobileCtaBtn.style.boxShadow = '0 4px 12px rgba(220, 88, 42, 0.3)';
+        mobileCtaBtn.textContent = 'Solicite uma demo';
+
+        mobileCtaContainer.appendChild(mobileCtaBtn);
+        this.nav.appendChild(mobileCtaContainer);
+      }
     } else {
-      this.nav.classList.add('hidden');
-      this.nav.classList.remove('absolute', 'top-16', 'left-0', 'right-0', 'bg-slate-900/95', 'backdrop-blur-sm', 'p-6', 'border-b', 'border-slate-800');
+      this.nav.classList.add('hidden', 'md:flex');
+      this.nav.classList.remove('flex', 'flex-col', 'absolute', 'top-16', 'left-0', 'right-0', 'bg-white/95', 'backdrop-blur-sm', 'p-6', 'border-b', 'border-gray-200', 'shadow-lg', 'z-50');
+
+      // Change X back to hamburger
+      hamburgerIcon.innerHTML = '<path d="M1 2h18M1 8h18M1 14h18"></path>';
+
+      // Reset navigation links to desktop layout
+      const navLinks = this.nav.querySelectorAll('a');
+      navLinks.forEach(link => {
+        link.classList.remove('block', 'py-3', 'text-gray-700', 'hover:text-[var(--coral)]', 'border-b', 'border-gray-100', 'last:border-b-0', 'transition-colors', 'font-medium');
+        link.classList.add('gap-10');
+      });
+
+      // Remove mobile CTA
+      const mobileCta = this.nav.querySelector('.mobile-cta');
+      if (mobileCta) {
+        mobileCta.remove();
+      }
     }
   }
 }
@@ -617,6 +681,76 @@ document.addEventListener('DOMContentLoaded', () => {
         left: cardWidth,
         behavior: 'smooth'
       });
+    });
+  }
+});
+
+// Gradient Social Proof Navigation
+document.addEventListener('DOMContentLoaded', () => {
+  const socialProofContainer = document.getElementById('social-proof-container');
+  const socialPrevBtn = document.getElementById('social-proof-prev');
+  const socialNextBtn = document.getElementById('social-proof-next');
+
+  if (socialProofContainer && socialPrevBtn && socialNextBtn) {
+    const cardWidth = 280 + 16; // card width + gap
+
+    socialPrevBtn.addEventListener('click', () => {
+      socialProofContainer.scrollBy({
+        left: -cardWidth,
+        behavior: 'smooth'
+      });
+    });
+
+    socialNextBtn.addEventListener('click', () => {
+      socialProofContainer.scrollBy({
+        left: cardWidth,
+        behavior: 'smooth'
+      });
+    });
+
+    // Auto-scroll functionality (optional)
+    let autoScrollInterval;
+
+    const startAutoScroll = () => {
+      autoScrollInterval = setInterval(() => {
+        const maxScroll = socialProofContainer.scrollWidth - socialProofContainer.clientWidth;
+
+        if (socialProofContainer.scrollLeft >= maxScroll) {
+          // Reset to beginning
+          socialProofContainer.scrollTo({
+            left: 0,
+            behavior: 'smooth'
+          });
+        } else {
+          // Continue scrolling
+          socialProofContainer.scrollBy({
+            left: cardWidth,
+            behavior: 'smooth'
+          });
+        }
+      }, 4000); // Auto-scroll every 4 seconds
+    };
+
+    const stopAutoScroll = () => {
+      if (autoScrollInterval) {
+        clearInterval(autoScrollInterval);
+        autoScrollInterval = null;
+      }
+    };
+
+    // Start auto-scroll
+    startAutoScroll();
+
+    // Pause auto-scroll on hover or interaction
+    socialProofContainer.addEventListener('mouseenter', stopAutoScroll);
+    socialProofContainer.addEventListener('mouseleave', startAutoScroll);
+    socialProofContainer.addEventListener('touchstart', stopAutoScroll);
+
+    // Restart auto-scroll after user interaction ends
+    let touchTimeout;
+    socialProofContainer.addEventListener('touchend', () => {
+      clearTimeout(touchTimeout);
+      touchTimeout = setTimeout(startAutoScroll, 2000);
     });
   }
 });

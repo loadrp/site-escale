@@ -213,6 +213,32 @@
   .expand-title-rest {
     font-size: clamp(2rem, 10vw, 3rem);
   }
+  
+  /* Mobile: Make details section appear after video instead of overlay */
+  .scroll-expand-details {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    transform: none;
+    opacity: 1;
+    margin-top: 2rem;
+    background: rgba(248, 250, 252, 0.95);
+    border-radius: 1rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+  
+  .scroll-expand-details.show {
+    transform: none;
+  }
+  
+  /* Adjust container height for mobile */
+  .scroll-expand-container {
+    height: auto;
+    min-height: 100vh;
+    padding-bottom: 2rem;
+  }
 }
 
 /* Animation classes for smooth transitions */
@@ -715,5 +741,310 @@ button[aria-label="Próximo"] {
     min-width: 48px;
     min-height: 48px;
     touch-action: manipulation;
+  }
+}
+
+/* ================================================
+   GRADIENT ANIMATED CARDS (BackgroundGradient Style)
+   ================================================ */
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes gradient-pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.gradient-card-wrapper {
+  position: relative;
+  min-width: 280px;
+  width: 280px;
+  flex-shrink: 0;
+  padding: 2px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gradient-card-wrapper:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
+}
+
+/* Animated Gradient Backgrounds */
+.gradient-background {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background-size: 400% 400%;
+  animation: gradient-shift 5s infinite ease-in-out;
+  transition: opacity 0.5s ease;
+  opacity: 0.3;
+  z-index: 1;
+}
+
+.gradient-background-blur {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background-size: 400% 400%;
+  animation: gradient-shift 5s infinite ease-in-out;
+  filter: blur(20px);
+  opacity: 0.2;
+  transition: opacity 0.5s ease;
+  z-index: 0;
+}
+
+.gradient-card-wrapper:hover .gradient-background {
+  opacity: 0.5;
+}
+
+.gradient-card-wrapper:hover .gradient-background-blur {
+  opacity: 0.4;
+  animation: gradient-pulse 2s infinite ease-in-out;
+}
+
+/* Gradient Variations using Project Colors */
+.gradient-bg-1 {
+  background: radial-gradient(circle at 0% 100%, var(--coral) 0%, transparent 50%),
+              radial-gradient(circle at 100% 0%, var(--roxo-vibrante) 0%, transparent 50%),
+              radial-gradient(circle at 100% 100%, var(--laranja) 0%, transparent 50%),
+              radial-gradient(circle at 0% 0%, var(--coral) 0%, #1a1a1a 100%);
+}
+
+.gradient-bg-1-blur {
+  background: radial-gradient(circle at 0% 100%, var(--coral) 0%, transparent 50%),
+              radial-gradient(circle at 100% 0%, var(--roxo-vibrante) 0%, transparent 50%),
+              radial-gradient(circle at 100% 100%, var(--laranja) 0%, transparent 50%),
+              radial-gradient(circle at 0% 0%, var(--coral) 0%, #1a1a1a 100%);
+}
+
+.gradient-bg-2 {
+  background: radial-gradient(circle at 0% 100%, var(--roxo-vibrante) 0%, transparent 50%),
+              radial-gradient(circle at 100% 0%, var(--laranja) 0%, transparent 50%),
+              radial-gradient(circle at 100% 100%, var(--coral) 0%, transparent 50%),
+              radial-gradient(circle at 0% 0%, var(--roxo-claro) 0%, #1a1a1a 100%);
+}
+
+.gradient-bg-2-blur {
+  background: radial-gradient(circle at 0% 100%, var(--roxo-vibrante) 0%, transparent 50%),
+              radial-gradient(circle at 100% 0%, var(--laranja) 0%, transparent 50%),
+              radial-gradient(circle at 100% 100%, var(--coral) 0%, transparent 50%),
+              radial-gradient(circle at 0% 0%, var(--roxo-claro) 0%, #1a1a1a 100%);
+}
+
+.gradient-bg-3 {
+  background: radial-gradient(circle at 0% 100%, var(--laranja) 0%, transparent 50%),
+              radial-gradient(circle at 100% 0%, var(--coral) 0%, transparent 50%),
+              radial-gradient(circle at 100% 100%, var(--roxo-vibrante) 0%, transparent 50%),
+              radial-gradient(circle at 0% 0%, var(--laranja) 0%, #1a1a1a 100%);
+}
+
+.gradient-bg-3-blur {
+  background: radial-gradient(circle at 0% 100%, var(--laranja) 0%, transparent 50%),
+              radial-gradient(circle at 100% 0%, var(--coral) 0%, transparent 50%),
+              radial-gradient(circle at 100% 100%, var(--roxo-vibrante) 0%, transparent 50%),
+              radial-gradient(circle at 0% 0%, var(--laranja) 0%, #1a1a1a 100%);
+}
+
+.gradient-bg-4 {
+  background: radial-gradient(circle at 0% 100%, var(--roxo-claro) 0%, transparent 50%),
+              radial-gradient(circle at 100% 0%, var(--roxo-vibrante) 0%, transparent 50%),
+              radial-gradient(circle at 100% 100%, var(--laranja) 0%, transparent 50%),
+              radial-gradient(circle at 0% 0%, var(--coral) 0%, #1a1a1a 100%);
+}
+
+.gradient-bg-4-blur {
+  background: radial-gradient(circle at 0% 100%, var(--roxo-claro) 0%, transparent 50%),
+              radial-gradient(circle at 100% 0%, var(--roxo-vibrante) 0%, transparent 50%),
+              radial-gradient(circle at 100% 100%, var(--laranja) 0%, transparent 50%),
+              radial-gradient(circle at 0% 0%, var(--coral) 0%, #1a1a1a 100%);
+}
+
+/* Card Content */
+.gradient-card-content {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.gradient-card-wrapper:hover .gradient-card-content {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.gradient-card-image {
+  height: 100px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(248, 250, 252, 0.8) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.gradient-card-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.gradient-card-info {
+  padding: 1rem;
+  background: white;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gradient-metric {
+  flex: 1;
+}
+
+.gradient-number {
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+  letter-spacing: -0.025em;
+}
+
+.gradient-label {
+  font-size: 0.8125rem;
+  color: #374151;
+  font-weight: 500;
+  margin-bottom: 0.125rem;
+}
+
+.gradient-sublabel {
+  font-size: 0.6875rem;
+  color: #6b7280;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.gradient-icon {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+  border-radius: 50%;
+  color: #6b7280;
+  transition: all 0.3s ease;
+  margin-left: 0.625rem;
+}
+
+.gradient-icon svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  stroke-width: 2;
+}
+
+.gradient-card-wrapper:hover .gradient-icon {
+  background: linear-gradient(135deg, var(--coral) 0%, var(--laranja) 100%);
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Navigation Buttons with Gradient */
+.gradient-nav-btn {
+  position: relative;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(229, 231, 235, 0.5);
+  color: #6b7280;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  min-width: 48px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.gradient-nav-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--coral) 0%, var(--laranja) 50%, var(--roxo-vibrante) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 50%;
+}
+
+.gradient-nav-btn:hover {
+  transform: scale(1.1);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.3);
+}
+
+.gradient-nav-btn:hover::before {
+  opacity: 1;
+}
+
+.gradient-nav-btn svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .gradient-card-wrapper {
+    min-width: 260px;
+    width: 260px;
+  }
+  
+  .gradient-card-content {
+    height: 200px;
+  }
+  
+  .gradient-card-image {
+    height: 90px;
+    padding: 1rem;
+  }
+  
+  .gradient-number {
+    font-size: 1.375rem;
+  }
+  
+  .gradient-nav-btn {
+    padding: 0.625rem;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Desktop: Show 4 cards */
+@media (min-width: 1280px) {
+  .gradient-card-wrapper {
+    min-width: 300px;
+    width: 300px;
   }
 }
