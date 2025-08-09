@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paleta de Cores - AISA</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap">
+  <style>
+    :root {
+      /* Cores Primárias */
+      --coral: #DC582A;
+      --laranja: #F38205;
+      --branco: #FFFFFF;
+      --preto: #19191A;
+
+      /* Cores Secundárias */
+      --lilas: #CD76FF;
+      --roxo: #8412E2;
+      --cinza: #E8EDF4;
+      --amarelo: #FCA502;
+    }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: var(--preto);
+      color: var(--branco);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .color-card {
+      background: var(--cinza);
+      color: var(--preto);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .color-sample {
+      height: 120px;
+      width: 100%;
+    }
+
+    .color-info {
+      padding: 20px;
+    }
+
+    .color-name {
+      font-weight: 600;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .color-codes {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .gradient-demo {
+      height: 100px;
+      border-radius: 12px;
+      margin: 30px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 600;
+      background: linear-gradient(92.52deg, var(--coral) 29.95%, var(--laranja) 48.66%, var(--roxo) 86.58%);
+      background-size: 200% 200%;
+      animation: moveGradient 4s infinite linear;
+    }
+
+    @keyframes moveGradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 200% 50%;
+      }
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--lilas);
+      margin-bottom: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Paleta de Cores AISA</h1>
+    <p class="subtitle">Fonte: Sora | Atualizada com as especificações fornecidas</p>
+
+    <div class="gradient-demo">
+      Gradiente Principal - aisa
+    </div>
+
+    <h2>Cores Primárias</h2>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-sample" style="background: var(--coral);"></div>
+        <div class="color-info">
+          <div class="color-name">Coral</div>
+          <div class="color-codes">
+            HEX: #DC582A<br>
+            RGB: 220, 88, 42<br>
+            Pantone: 7579 C
+          </div>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-sample" style="background: var(--laranja);"></div>
+        <div class="color-info">
+          <div class="color-name">Laranja</div>
+          <div class="color-codes">
+            HEX: #F38205<br>
+            RGB: 243, 130, 5<br>
+            Pantone: 151 C
+          </div>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-sample" style="background: var(--branco); border: 1px solid #ddd;"></div>
+        <div class="color-info">
+          <div class="color-name">Branco</div>
+          <div class="color-codes">
+            HEX: #FFFFFF<br>
+            RGB: 255, 255, 255<br>
+            CMYK: 0, 0, 0, 0
+          </div>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-sample" style="background: var(--preto);"></div>
+        <div class="color-info">
+          <div class="color-name">Preto</div>
+          <div class="color-codes">
+            HEX: #19191A<br>
+            RGB: 21, 18, 17<br>
+            Pantone: Neutral Black C
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Cores Secundárias</h2>
+    <div class="color-grid">
+      <div class="color-card">
+        <div class="color-sample" style="background: var(--lilas);"></div>
+        <div class="color-info">
+          <div class="color-name">Lilás</div>
+          <div class="color-codes">
+            HEX: #CD76FF<br>
+            RGB: 205, 118, 255<br>
+            Pantone: 2572 C
+          </div>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-sample" style="background: var(--roxo);"></div>
+        <div class="color-info">
+          <div class="color-name">Roxo</div>
+          <div class="color-codes">
+            HEX: #8412E2<br>
+            RGB: 132, 18, 226<br>
+            Pantone: 266 C
+          </div>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-sample" style="background: var(--cinza);"></div>
+        <div class="color-info">
+          <div class="color-name">Cinza</div>
+          <div class="color-codes">
+            HEX: #E8EDF4<br>
+            RGB: 232, 237, 244<br>
+            Pantone: 656 C
+          </div>
+        </div>
+      </div>
+
+      <div class="color-card">
+        <div class="color-sample" style="background: var(--amarelo);"></div>
+        <div class="color-info">
+          <div class="color-name">Amarelo</div>
+          <div class="color-codes">
+            HEX: #FCA502<br>
+            RGB: 252, 165, 2<br>
+            Pantone: 137 C
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

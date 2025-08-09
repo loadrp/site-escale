@@ -1,0 +1,100 @@
+{
+	"servers": {
+		"context7": {
+			"command": "/usr/bin/bash",
+			"args": [
+				"-c",
+				"source ~/.nvm/nvm.sh && nvm use 22.16.0 && npx -y @upstash/context7-mcp@latest"
+			],
+			"type": "stdio",
+			"env": {},
+			"disabled": false,
+			"alwaysAllow": [
+				"resolve-library-id",
+				"get-library-docs"
+			],
+			"gallery": true
+		},
+		"deepwiki": {
+			"type": "http",
+			"url": "https://mcp.deepwiki.com/sse",
+			"gallery": true
+		},
+		"magic": {
+			"command": "/usr/bin/bash",
+			"args": [
+				"-c",
+				"source ~/.nvm/nvm.sh && nvm use 22.16.0 && API_KEY=efe6653a9e6355a959e8719c7540e5e98aa46f53c72d70c6a48ab4408838e326 npx -y @21st-dev/magic@latest"
+			],
+			"type": "stdio",
+			"env": {},
+			"gallery": true
+		},
+		"sequential-thinking": {
+			"command": "/usr/bin/bash",
+			"args": [
+				"-c",
+				"source ~/.nvm/nvm.sh && nvm use 22.16.0 && npx -y @modelcontextprotocol/server-sequential-thinking@latest"
+			],
+			"type": "stdio",
+			"env": {},
+			"gallery": true
+		},
+		"fetchpage": {
+			"url": "https://remote.mcpservers.org/fetch/mcp",
+			"type": "http",
+			"gallery": true
+		},
+
+		"playwright": {
+			"type": "stdio",
+			"command": "/usr/bin/bash",
+			"args": [
+				"-c",
+				"source ~/.nvm/nvm.sh && nvm use 22.16.0 && npx -y @playwright/mcp@latest"
+			],
+			"env": {},
+			"gallery": true
+		},
+		"markitdown": {
+			"type": "stdio",
+			"command": "/home/lucas/.local/bin/uvx",
+			"args": [
+				"markitdown-mcp"
+			],
+			"disabled": true,
+			"gallery": true
+		},
+		"memory": {
+			"type": "stdio",
+			"command": "/usr/bin/bash",
+			"args": [
+				"-c",
+				"source ~/.nvm/nvm.sh && nvm use 22.16.0 && npx -y @modelcontextprotocol/server-memory@latest"
+			],
+			"env": {
+				"MEMORY_FILE_PATH": "${input:memory_file_path}"
+			},
+			"gallery": true
+		},
+		"fetch": {
+			"url": "https://remote.mcpservers.org/fetch/mcp",
+			"type": "http"
+		},
+		"sequentialthinking": {
+			"url": "https://remote.mcpservers.org/sequentialthinking/mcp",
+			"type": "http"
+		},
+		"github-official-mcp": {
+      "url": "https://api.githubcopilot.com/mcp/"
+		}
+	},
+	"inputs": [
+		{
+			"id": "memory_file_path",
+			"type": "promptString",
+			"description": "Path to the memory storage file",
+			"password": false
+		}
+	]
+}

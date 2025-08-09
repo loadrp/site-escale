@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>aisa — agente de IA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link id="all-fonts-link-font-sora" rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style id="vars-and-keyframes">
+    :root {
+      /* Cores Primárias */
+      --coral: #DC582A;
+      --laranja: #F38205;
+      --branco: #FFFFFF;
+      --preto: #19191A;
+
+      /* Cores Secundárias */
+      --lilas: #CD76FF;
+      --roxo: #8412E2;
+      --cinza: #E8EDF4;
+      --amarelo: #FCA502;
+
+      /* Mapeamento para compatibilidade */
+      --main-red: var(--coral);
+      --main-yellow: var(--amarelo);
+      --roxo-vibrante: var(--roxo);
+      --roxo-claro: var(--lilas);
+      --accent-text: var(--lilas);
+    }
+
+    @keyframes moveGradient {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 200% 50%;
+      }
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gray-50 text-gray-900 antialiased"
+  style="font-family: 'Sora', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Color Emoji'; color: #1e293b;">
+  <div class="spline-container fixed top-0 w-full h-screen -z-10">
+  </div>
+
+  <!-- Container -->
+  <div class="relative overflow-x-hidden">
+    <!-- Fixed background -->
+    <div aria-hidden="true" class="fixed inset-0 z-1">
+      <div class="w-full h-full bg-gradient-to-br from-gray-50 via-blue-50 to-indigo-100"></div>
+      <div class="absolute inset-0 bg-white/20"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 ease-in-out">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="h-20 flex items-center justify-between">
+          <a href="#" class="inline-flex items-center gap-2">
+            <!-- logo text with animated gradient -->
+            <div
+              style="font-weight: 600; letter-spacing: -0.06em; font-size: 22px; background: linear-gradient(92.52deg, var(--coral) 29.95%, var(--laranja) 48.66%, var(--roxo) 86.58%); background-size: 200% 200%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: moveGradient 4s infinite linear;"
+              class="tracking-tight">aisa</div>
+            <div class="text-gray-500 text-xs font-light ml-1">by Escale</div>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-10">
+            <a href="#produto"
+              class="hover:text-[var(--coral)] transition-colors font-medium text-gray-700 text-sm">Produto</a>
+            <a href="#solucoes"
+              class="hover:text-[var(--coral)] transition-colors font-medium text-gray-700 text-sm">Soluções</a>
+            <a href="#cases"
+              class="hover:text-[var(--coral)] transition-colors font-medium text-gray-700 text-sm">Cases</a>
+            <a href="#quem-somos"
+              class="hover:text-[var(--coral)] transition-colors font-medium text-gray-700 text-sm">Quem Somos</a>
+          </nav>
+
+          <div class="flex items-center gap-4">
+            <button
+              class="hidden md:inline-flex items-center px-6 py-2.5 rounded-lg text-sm text-white transition-all font-medium hover:scale-105"
+              style="background: linear-gradient(90deg, var(--coral), var(--laranja)); box-shadow: 0 4px 12px rgba(220, 88, 42, 0.3);">Solicite
+              uma demo</button>
+            <button class="md:hidden p-2 rounded-lg bg-gray-50 hover:bg-gray-100 border border-gray-200"
+              aria-label="menu">
+              <!-- hamburger -->
+              <svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="text-gray-600">
+                <path d="M1 2h18M1 8h18M1 14h18"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <main class="pt-20">
+      <section class="pt-20 px-6 pb-16">
+        <div class="max-w-4xl text-center mx-auto">
+          <!-- Logo text with animated gradient - replacing image -->
+          <h1 class="mb-12 text-5xl md:text-6xl"
+            style=" font-weight: 600; letter-spacing: -0.06em; font-size: clamp(4rem, 12vw, 8rem); background: linear-gradient(92.52deg, var(--coral) 29.95%, var(--laranja) 48.66%, var(--roxo) 86.58%); background-size: 200% 200%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: moveGradient 4s infinite linear; line-height: 1.1;">
+            aisa
+          </h1>
+
+          <h2 class="text-2xl md:text-4xl text-gray-800 leading-tight mb-4 tracking-tight font-light"
+            style="letter-spacing: -0.01em;">a agente de IA da Escale para transformar conversas em vendas</h1>
+
+            <p class="max-w-2xl mx-auto mb-4 font-light text-gray-600">Impulsione suas vendas em Whatsapp, chat e voz
+              com mais conversão, menos custo e atendimento 24/7.</p>
+
+            <div>
+              <button
+                class="px-8 py-3 rounded-full text-lg text-white font-semibold transition-transform transform hover:-translate-y-0.5 pulse-cta"
+                style="background: linear-gradient(90deg, var(--roxo-vibrante), var(--roxo-claro));">Quero uma
+                demonstração</button>
+            </div>
+        </div>
+      </section>
+
+      <!-- Scroll Expand Video Section -->
+      <section id="scroll-expand-video" class="scroll-expand-section">
+        <div class="scroll-expand-container">
+          <!-- Content Container -->
+          <div class="scroll-expand-content">
+            <div class="scroll-expand-center">
+              <!-- Video Container -->
+              <div class="scroll-expand-media">
+                <div class="video-container">
+                  <iframe
+                    src="https://www.youtube.com/embed/4mkAmJTJ3-4?si=C07v1PPZrexKPRXf&autoplay=1&mute=1&loop=1&controls=0&showinfo=0&rel=0&disablekb=1&modestbranding=1&playlist=4mkAmJTJ3-4"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                  </iframe>
+                  <div class="video-overlay"></div>
+                </div>
+              </div>
+
+              <!-- Text Elements -->
+              <div class="scroll-expand-text">
+                <h2 class="expand-title-first">Veja</h2>
+                <h2 class="expand-title-rest">aisa em ação</h2>
+                <p class="expand-scroll-hint">Role para expandir</p>
+                <p class="expand-date">Demo ao vivo</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expanded Content -->
+          <div class="scroll-expand-details">
+            <div class="container mx-auto px-6">
+              <div class="max-w-4xl mx-auto text-center">
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6">
+                  Transforme conversas em vendas com <span style="color:var(--roxo-vibrante);">Inteligência
+                    Artificial</span>
+                </h3>
+                <p class="text-lg text-gray-700 mb-8">
+                  Veja como aisa revoluciona o atendimento comercial com tecnologia de ponta,
+                  integração completa e resultados comprovados em tempo real.
+                </p>
+                <div class="grid md:grid-cols-3 gap-6 text-left">
+                  <div class="bg-white/80 p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <h4 class="font-semibold text-gray-800 mb-2">Atendimento 24/7</h4>
+                    <p class="text-gray-600 text-sm">Nunca perca um lead. aisa está sempre disponível para qualificar e
+                      converter prospects.</p>
+                  </div>
+                  <div class="bg-white/80 p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <h4 class="font-semibold text-gray-800 mb-2">Integração Total</h4>
+                    <p class="text-gray-600 text-sm">Conecta-se ao seu CRM, gateway de pagamento e ferramentas
+                      existentes.</p>
+                  </div>
+                  <div class="bg-white/80 p-6 rounded-xl border border-gray-200 shadow-sm">
+                    <h4 class="font-semibold text-gray-800 mb-2">ROI Comprovado</h4>
+                    <p class="text-gray-600 text-sm">Resultados mensuráveis desde o primeiro dia de implementação.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Social Proof -->
+      <section class="px-6 pb-12">
+        <div class="max-w-6xl mx-auto">
+          <div class="grid gap-6 bg-white/80 border-gray-200 border rounded-2xl p-8 backdrop-blur-sm shadow-sm">
+            <div class="text-center">
+              <h2 class="md:text-3xl text-2xl font-semibold tracking-tight mb-2">
+                <span class="font-semibold tracking-tight" style="color:var(--coral)">Mais de 10 anos</span> de expertise em
+                vendas, agora com IA
+              </h2>
+              <p class="font-medium text-gray-700">
+                A Escale ajudou milhares de vendas em Telco, Energia, Seguros e Finance — agora com aisa, tudo em escala
+                e com governança.
+              </p>
+            </div>
+
+            <!-- Slider-like horizontal showcase -->
+            <div class="relative">
+              <!-- Horizontal scroll track -->
+              <div class="overflow-x-auto no-scrollbar scroll-smooth -mx-2 py-6 px-2"
+                style="scrollbar-width: none; -ms-overflow-style: none;">
+                <div class="flex items-stretch gap-4 px-2 pb-2" style="width: max-content;">
+                  <!-- Card 1 -->
+                  <div
+                    class="min-w-[280px] w-[280px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-white backdrop-blur-md hover:shadow-xl transition-all duration-300 social-proof-card">
+                    <div class="h-[140px] bg-center bg-cover relative"
+                      style="background-image: url('https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67aa60414cb570daf413cb8a_bv.svg');">
+                    </div>
+                    <div class="p-4 bg-white">
+                      <div class="flex items-start justify-between">
+                        <div>
+                          <div class="text-2xl tracking-tight font-semibold text-gray-900">+40%</div>
+                          <div class="text-sm mt-1 text-gray-700">de conversão</div>
+                          <div class="text-gray-500 text-xs mt-1 font-light">(vs. modelo tradicional)</div>
+                        </div>
+                        <div class="ml-3 self-end">
+                          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-600" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                              stroke-linejoin="round">
+                              <path d="M7 17L17 7"></path>
+                              <path d="M7 7h10v10"></path>
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 2 -->
+                  <div
+                    class="min-w-[280px] w-[280px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-white backdrop-blur-md hover:shadow-xl transition-all duration-300 social-proof-card">
+                    <div class="h-[140px] bg-center bg-cover"
+                      style="background-image: url('https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67aa9187e1961d612243b85a_claro.svg');">
+                    </div>
+                    <div class="p-4 bg-white">
+                      <div class="flex items-start justify-between">
+                        <div>
+                          <div class="text-2xl tracking-tight font-semibold text-gray-900">58%</div>
+                          <div class="text-sm mt-1 text-gray-700">de redução</div>
+                          <div class="text-gray-500 text-xs mt-1 font-light">custo operacional</div>
+                        </div>
+                        <div class="ml-3 self-end">
+                          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-600" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                              stroke-linejoin="round">
+                              <path d="M7 17L17 7"></path>
+                              <path d="M7 7h10v10"></path>
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 3 -->
+                  <div
+                    class="min-w-[280px] w-[280px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-white backdrop-blur-md hover:shadow-xl transition-all duration-300 social-proof-card">
+                    <div class="h-[140px] bg-center bg-cover"
+                      style="background-image: url('https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67aa919bf2ae86f6435eb480_itau.svg');">
+                    </div>
+                    <div class="p-4 bg-white">
+                      <div class="flex items-start justify-between">
+                        <div>
+                          <div class="text-2xl tracking-tight font-semibold text-gray-900">R$ 2,1bi</div>
+                          <div class="text-sm mt-1 text-gray-700">em GMV</div>
+                          <div class="text-gray-500 text-xs mt-1 font-light">gerado com IA</div>
+                        </div>
+                        <div class="ml-3 self-end">
+                          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-600" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                              stroke-linejoin="round">
+                              <path d="M7 17L17 7"></path>
+                              <path d="M7 7h10v10"></path>
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Card 4 -->
+                  <div
+                    class="min-w-[280px] w-[280px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-white backdrop-blur-md hover:shadow-xl transition-all duration-300 social-proof-card">
+                    <div class="h-[140px] bg-center bg-cover"
+                      style="background-image: url('https://cdn.prod.website-files.com/679d467e1ba7f0477be7d60e/67b7cee49f006c9f23ac895f_oi.png');">
+                    </div>
+                    <div class="p-4 bg-white">
+                      <div class="flex items-start justify-between">
+                        <div>
+                          <div class="text-2xl tracking-tight font-semibold text-gray-900">+64%</div>
+                          <div class="text-sm mt-1 text-gray-700">aumento SQLs</div>
+                          <div class="text-gray-500 text-xs mt-1 font-light">com campanhas</div>
+                        </div>
+                        <div class="ml-3 self-end">
+                          <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gray-100">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gray-600" viewBox="0 0 24 24"
+                              fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                              stroke-linejoin="round">
+                              <path d="M7 17L17 7"></path>
+                              <path d="M7 7h10v10"></path>
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Decorative controls -->
+              <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-3">
+                <!-- Prev -->
+                <button aria-label="Anterior"
+                  class="p-3 rounded-full border border-gray-300 bg-white hover:bg-gray-50 hover:scale-105 transition-all shadow-md">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-600" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6"></path>
+                  </svg>
+                </button>
+
+                <!-- Next -->
+                <button aria-label="Próximo"
+                  class="p-3 rounded-full border border-gray-300 bg-white hover:bg-gray-50 hover:scale-105 transition-all shadow-md">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-600" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Agents stacked cards -->
+      <section id="agentes" class="px-6 pb-12">
+        <div class="max-w-4xl mx-auto text-center mb-8">
+          <h2 class="text-2xl md:text-3xl font-bold tracking-tight">
+            <span style="color:var(--roxo-vibrante);" class="font-bold tracking-tight">Agentes
+              especializados</span><br>para cada etapa da jornada comercial
+          </h2>
+        </div>
+
+        <div class="max-w-4xl mx-auto flex justify-center items-center min-h-[400px]">
+          <div class="stacked-cards-container relative">
+            <!-- Card 1 - Top card -->
+            <div class="agent-card card-1 active" data-title="Qualifier Agent"
+              data-description="Identifica, ranqueia e qualifica leads com base em contexto real. Atende todos os contatos, 24/7."
+              data-icon="target" data-gradient="var(--roxo-vibrante), var(--roxo-claro)">
+              <div class="card-content">
+                <div class="card-header">
+                  <span class="card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <circle cx="12" cy="12" r="6"></circle>
+                      <circle cx="12" cy="12" r="2"></circle>
+                    </svg>
+                  </span>
+                  <h3 class="card-title">Qualifier Agent</h3>
+                </div>
+                <p class="card-description">Identifica, ranqueia e qualifica leads com base em contexto real. Atende
+                  todos os contatos, 24/7.</p>
+                <p class="card-date">Qualificação 24/7</p>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="agent-card card-2" data-title="Closer Agent"
+              data-description="Negocia, supera objeções e conduz até a proposta final. Treinado com técnicas reais de vendas."
+              data-icon="zap" data-gradient="var(--coral), var(--laranja)">
+              <div class="card-content">
+                <div class="card-header">
+                  <span class="card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M13 2L3 14h9l-1 8L21 10h-9l1-8z"></path>
+                    </svg>
+                  </span>
+                  <h3 class="card-title">Closer Agent</h3>
+                </div>
+                <p class="card-description">Negocia, supera objeções e conduz até a proposta final. Treinado com
+                  técnicas reais de vendas.</p>
+                <p class="card-date">Vendas Avançadas</p>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="agent-card card-3" data-title="Activator Agent"
+              data-description="Ativa vendas com integração a sistemas, valida dados e garante pagamento com fluidez."
+              data-icon="rocket" data-gradient="#ff7ab6, #ff4d9e">
+              <div class="card-content">
+                <div class="card-header">
+                  <span class="card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M2 21s4-1 6-4 4-6 9-9 4-6 4-6-3 1-6 4-9 9-9 9-3 4-4 6z"></path>
+                    </svg>
+                  </span>
+                  <h3 class="card-title">Activator Agent</h3>
+                </div>
+                <p class="card-description">Ativa vendas com integração a sistemas, valida dados e garante pagamento com
+                  fluidez.</p>
+                <p class="card-date">Ativação & Integração</p>
+              </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="agent-card card-4" data-title="Marketer & Collections"
+              data-description="Engajamento automatizado no pré e pós-venda com personalização e eficiência."
+              data-icon="users" data-gradient="#34d399, #10b981">
+              <div class="card-content">
+                <div class="card-header">
+                  <span class="card-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    </svg>
+                  </span>
+                  <h3 class="card-title">Marketer & Collections</h3>
+                </div>
+                <p class="card-description">Engajamento automatizado no pré e pós-venda com personalização e eficiência.
+                </p>
+                <p class="card-date">Marketing & Cobrança</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Simple Integrations grid -->
+      <section id="integracoes" class="mt-12 mb-4 px-6 pb-12">
+        <div class="max-w-6xl mx-auto text-center mb-8">
+          <h2 class="md:text-3xl text-2xl font-bold tracking-tight text-gray-800">Conectada ao seu stack.<br><span
+              style="color:var(--roxo-vibrante);" class="font-bold tracking-tight">Pronta para operar em
+              produção.</span></h2>
+          <p class="mt-3 font-medium text-gray-600">Integrada a CRMs, gateways, scoring e mais — segurança e
+            rastreabilidade.</p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Salesforce Card -->
+            <div
+              class="flex min-w-[240px] items-center gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 ease-in-out hover:shadow-md hover:-translate-y-1">
+              <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-lg bg-blue-50">
+                <img src="assets/Salesforce.com_logo.svg.png" alt="Salesforce" class="w-8 h-8">
+              </div>
+              <div class="flex flex-col text-left">
+                <p class="text-sm text-gray-500">CRM Platform</p>
+                <p class="font-semibold text-gray-900">Salesforce</p>
+              </div>
+            </div>
+
+            <!-- HubSpot Card -->
+            <div
+              class="flex min-w-[240px] items-center gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 ease-in-out hover:shadow-md hover:-translate-y-1">
+              <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-lg bg-orange-50">
+                <img src="assets/hubspot.svg" alt="HubSpot" class="w-8 h-8">
+              </div>
+              <div class="flex flex-col text-left">
+                <p class="text-sm text-gray-500">Marketing & CRM</p>
+                <p class="font-semibold text-gray-900">HubSpot</p>
+              </div>
+            </div>
+
+            <!-- Payment Gateways Card -->
+            <div
+              class="flex min-w-[240px] items-center gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 ease-in-out hover:shadow-md hover:-translate-y-1">
+              <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-lg bg-green-50">
+                <svg class="w-8 h-8 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="5" width="22" height="14" rx="7" ry="7" />
+                  <path d="m8 12 2 2 4-4" />
+                </svg>
+              </div>
+              <div class="flex flex-col text-left">
+                <p class="text-sm text-gray-500">Payment Processing</p>
+                <p class="font-semibold text-gray-900">Payment Gateways</p>
+              </div>
+            </div>
+
+            <!-- Scoring Systems Card -->
+            <div
+              class="flex min-w-[240px] items-center gap-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 ease-in-out hover:shadow-md hover:-translate-y-1">
+              <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-lg bg-purple-50">
+                <svg class="w-8 h-8 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon
+                    points="12 2 15.09 8.26 22 9 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9 8.91 8.26 12 2" />
+                </svg>
+              </div>
+              <div class="flex flex-col text-left">
+                <p class="text-sm text-gray-500">Lead Analysis</p>
+                <p class="font-semibold text-gray-900">Scoring Systems</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison Section -->
+      <section class="px-6 py-16 bg-gray-100">
+        <div class="max-w-6xl mx-auto">
+          <div class="grid md:grid-cols-2 gap-8">
+            <!-- Chatbot Column -->
+            <div class="bg-white rounded-2xl p-8 border border-gray-200">
+              <div class="text-sm text-gray-500 uppercase tracking-wide mb-2">MAIS COMUM</div>
+              <h3 class="text-2xl font-bold text-gray-900 mb-6">Chatbot</h3>
+
+              <div class="space-y-4">
+                <div class="flex items-start gap-3">
+                  <div class="w-5 h-5 rounded-full bg-gray-200 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                    <svg class="w-3 h-3 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-gray-600">Foco em </span>
+                    <span class="font-medium text-gray-900">jornadas de atendimento</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="w-5 h-5 rounded-full bg-gray-200 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                    <svg class="w-3 h-3 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-gray-600">Cobra por </span>
+                    <span class="font-medium text-gray-900">uso</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="w-5 h-5 rounded-full bg-gray-200 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                    <svg class="w-3 h-3 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-gray-600">Cobra à parte por </span>
+                    <span class="font-medium text-gray-900">melhorias</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="w-5 h-5 rounded-full bg-gray-200 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                    <svg class="w-3 h-3 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-gray-600">Sem </span>
+                    <span class="font-medium text-gray-900">experiência operacional em vendas</span>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <div class="w-5 h-5 rounded-full bg-gray-200 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                    <svg class="w-3 h-3 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
+                      <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="text-gray-600">AI Engine com foco em </span>
+                    <span class="font-medium text-gray-900">ser informativo</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI Sales Agents Column -->
+            <div
+              class="bg-gradient-to-br from-purple-600 to-orange-500 rounded-2xl p-8 text-white relative overflow-hidden">
+              <div class="relative z-10">
+                <div class="text-sm text-purple-200 uppercase tracking-wide mb-2">O NOSSO JEITO</div>
+                <h3 class="text-2xl font-bold mb-6">AI Sales Agents</h3>
+
+                <div class="space-y-4">
+                  <div class="flex items-start gap-3">
+                    <div class="w-5 h-5 rounded-full bg-white/20 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="text-purple-100">Foco em jornadas de </span>
+                      <span class="font-medium text-white">vendas</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="w-5 h-5 rounded-full bg-white/20 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="text-purple-100">Cobra por </span>
+                      <span class="font-medium text-white">resultado</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="w-5 h-5 rounded-full bg-white/20 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="text-purple-100">Otimização </span>
+                      <span class="font-medium text-white">contínua no escopo</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="w-5 h-5 rounded-full bg-white/20 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="text-purple-100">Mais de 10 anos de </span>
+                      <span class="font-medium text-white">experiência em vendas</span>
+                    </div>
+                  </div>
+
+                  <div class="flex items-start gap-3">
+                    <div class="w-5 h-5 rounded-full bg-white/20 mt-0.5 flex-shrink-0 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                          clip-rule="evenodd" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span class="text-purple-100">AI Engine com foco em </span>
+                      <span class="font-medium text-white">táticas de vendas</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="bg-gray-900 py-16">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+          <h2 class="text-3xl md:text-4xl font-bold text-[var(--preto)] mb-4">
+            Acelere seus resultados em vendas com a Escale.
+          </h2>
+          <button
+            class="inline-flex items-center px-8 py-3 rounded-full text-lg font-semibold text-white transition-all hover:scale-105"
+            style="background: linear-gradient(90deg, var(--coral), var(--laranja));">
+            Solicite uma demo
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-gradient">
+      <div class="max-w-7xl mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <!-- Escale Logo -->
+          <div>
+            <div class="flex items-center gap-2 mb-6">
+              <img src="assets/Logo P&B/Logo Branca h.png" alt="Escale" class="h-8 w-auto">
+            </div>
+          </div>
+
+          <!-- Navigation Columns -->
+          <div>
+            <div class="space-y-3">
+              <a href="#" class="block text-white font-medium hover:text-orange-100 transition-colors">Home</a>
+              <a href="#" class="block text-white font-medium hover:text-orange-100 transition-colors">Produto</a>
+              <a href="#" class="block text-white font-medium hover:text-orange-100 transition-colors">Soluções</a>
+              <a href="#" class="block text-white font-medium hover:text-orange-100 transition-colors">Trust Center</a>
+              <a href="#" class="block text-white font-medium hover:text-orange-100 transition-colors">Quem somos</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="space-y-3">
+              <a href="#" class="block text-white font-medium hover:text-orange-100 transition-colors">Trabalhe
+                conosco</a>
+              <a href="#" class="block text-white font-medium hover:text-orange-100 transition-colors">Política de
+                privacidade</a>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-white mb-3">Social</h4>
+            <div class="space-y-3">
+              <a href="#" class="block text-white font-medium hover:text-orange-100 transition-colors">Instagram</a>
+              <a href="#" class="block text-white font-medium hover:text-orange-100 transition-colors">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-t border-white/30 mt-8 pt-8">
+          <p class="text-white font-medium text-sm">
+            © Escale Tecnologia e Marketing LTDA. | Avenida Paulista, 1663 - Bela Vista, São Paulo - SP, 01310-200
+          </p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="ultra-simple-cursor.js"></script>
+  <script src="script.js"></script>
+  <script>
+    console.log('🎯 AISA Site - Cursor Loading...');
+
+    // Força o cursor após carregamento completo
+    window.addEventListener('load', () => {
+      console.log('✅ Site totalmente carregado - cursor deve estar ativo');
+
+      // Teste visual após 3 segundos
+      setTimeout(() => {
+        console.log('🧪 Executando teste visual do cursor...');
+
+        // Simula movimento do mouse no centro da tela
+        const centerX = window.innerWidth / 2;
+        const centerY = window.innerHeight / 2;
+
+        // Cria múltiplos eventos para garantir visibilidade
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            const moveEvent = new MouseEvent('mousemove', {
+              clientX: centerX + i * 20,
+              clientY: centerY + i * 20,
+              bubbles: true
+            });
+            document.dispatchEvent(moveEvent);
+
+            if (i === 2) {
+              const clickEvent = new MouseEvent('mousedown', {
+                clientX: centerX,
+                clientY: centerY,
+                bubbles: true
+              });
+              document.dispatchEvent(clickEvent);
+            }
+          }, i * 200);
+        }
+
+        console.log('🎆 Teste visual executado - você deve ver partículas no centro da tela');
+      }, 3000);
+    });
+  </script>
+</body>
+
+</html>

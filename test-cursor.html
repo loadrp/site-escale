@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teste do Cursor Fluido</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #000;
+      color: white;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .test-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+    }
+
+    .status {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      background: purple;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #8b5cf6;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="status" id="status">
+    Carregando...
+  </div>
+
+  <div class="test-area">
+    <h1>🎯 Teste do Cursor Fluido</h1>
+    <p>Mova o mouse pela tela para ver o efeito</p>
+    <p>Clique para criar explosões de partículas</p>
+
+    <div>
+      <button onclick="testCursor()">Testar Cursor</button>
+      <button onclick="debugCursor()">Debug Info</button>
+      <button onclick="restartCursor()">Reiniciar</button>
+    </div>
+
+    <div id="debug-info" style="margin-top: 20px; font-size: 12px;"></div>
+  </div>
+
+  <script src="splash-cursor-fixed.js"></script>
+  <script>
+    let cursor = null;
+    const statusEl = document.getElementById('status');
+    const debugEl = document.getElementById('debug-info');
+
+    function updateStatus(message) {
+      statusEl.textContent = message;
+      console.log('📊 Status:', message);
+    }
+
+    function updateDebug(info) {
+      debugEl.innerHTML = info;
+    }
+
+    function initCursor() {
+      updateStatus('Inicializando cursor...');
+
+      try {
+        // Test WebGL support
+        const canvas = document.createElement('canvas');
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+        if (!gl) {
+          updateStatus('WebGL não suportado - usando versão simples');
+          cursor = new SimpleSplashCursor();
+        } else {
+          updateStatus('WebGL suportado - usando versão avançada');
+          cursor = new SplashCursor({
+            SIM_RESOLUTION: 32,
+            DYE_RESOLUTION: 128,
+            SPLAT_RADIUS: 0.25,
+            SPLAT_FORCE: 6000
+          });
+        }
+
+        updateStatus('✅ Cursor inicializado com sucesso!');
+
+      } catch (error) {
+        updateStatus('❌ Erro ao inicializar cursor: ' + error.message);
+        console.error('Erro detalhado:', error);
+      }
+    }
+
+    function testCursor() {
+      updateStatus('🧪 Testando cursor...');
+
+      // Simulate mouse movement
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+          const x = Math.random() * window.innerWidth;
+          const y = Math.random() * window.innerHeight;
+
+          const moveEvent = new MouseEvent('mousemove', {
+            clientX: x,
+            clientY: y,
+            bubbles: true
+          });
+          document.dispatchEvent(moveEvent);
+
+          if (i === 5) {
+            const clickEvent = new MouseEvent('mousedown', {
+              clientX: x,
+              clientY: y,
+              bubbles: true
+            });
+            document.dispatchEvent(clickEvent);
+          }
+        }, i * 200);
+      }
+
+      setTimeout(() => {
+        updateStatus('✅ Teste concluído');
+      }, 2000);
+    }
+
+    function debugCursor() {
+      const cursors = document.querySelectorAll('canvas[id*="cursor"]');
+      const info = [];
+
+      info.push(`Elementos canvas encontrados: ${cursors.length}`);
+
+      cursors.forEach((canvas, i) => {
+        const style = getComputedStyle(canvas);
+        info.push(`Canvas ${i}: ${canvas.id || 'sem ID'}`);
+        info.push(`- Visível: ${style.display !== 'none'}`);
+        info.push(`- Z-index: ${style.zIndex}`);
+        info.push(`- Tamanho: ${canvas.width}x${canvas.height}`);
+        info.push(`- Posição: ${style.position}`);
+      });
+
+      info.push(`WebGL suportado: ${!!document.createElement('canvas').getContext('webgl')}`);
+
+      updateDebug(info.join('<br>'));
+    }
+
+    function restartCursor() {
+      updateStatus('🔄 Reiniciando cursor...');
+
+      if (cursor && cursor.destroy) {
+        cursor.destroy();
+      }
+
+      // Remove existing canvases
+      document.querySelectorAll('canvas[id*="cursor"]').forEach(canvas => {
+        canvas.remove();
+      });
+
+      setTimeout(initCursor, 500);
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', initCursor);
+
+    // Mouse tracking for debug
+    let mouseCount = 0;
+    document.addEventListener('mousemove', (e) => {
+      mouseCount++;
+      if (mouseCount % 50 === 0) {
+        console.log(`🖱️ Mouse events: ${mouseCount} - Última posição: ${e.clientX}, ${e.clientY}`);
+      }
+    });
+  </script>
+</body>
+
+</html>
